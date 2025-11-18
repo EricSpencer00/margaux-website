@@ -1,0 +1,40 @@
+:root{
+  --accent:#24407a;
+  --accent-2:#f08a24;
+  --bg:#ffffff;
+  --muted:#6b6f76;
+  --container:1200px;
+  --max-width:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.5;margin:0;color:#12202b;background:var(--bg)}
+.container{max-width:var(--max-width);margin:0 auto;padding:2rem}
+.site-header{background:#fff;border-bottom:1px solid #eef2f6}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem}
+.brand{font-weight:700;color:var(--accent);text-decoration:none}
+.nav a{margin-left:1rem;color:var(--accent);text-decoration:none}
+.hero{padding:3rem 0;background:linear-gradient(180deg,#f8fbff 0%,#fff 100%)}
+.hero-inner{display:flex;gap:2rem;align-items:center}
+.hero h1{font-size:2rem;margin:0 0 .5rem}
+.lede{color:var(--muted);max-width:48ch}
+.hero-graphic{margin-left:auto}
+.btn-primary{display:inline-block;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;border:0}
+.btn-outline{display:inline-block;background:transparent;color:var(--accent);padding:.6rem 1rem;border-radius:8px;border:1px solid var(--accent);text-decoration:none;margin-left:.5rem}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+article{background:#fff;padding:1rem;border-radius:8px;box-shadow:0 2px 6px rgba(16,24,40,0.04)}
+.partners{columns:2;list-style:none;padding:0;margin:0}
+.partners li{background:#f7fafc;padding:.4rem .6rem;border-radius:6px;margin:.4rem 0}
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:1.5rem}
+.contact-form label{display:block;margin-bottom:.6rem}
+.contact-form input,.contact-form textarea{width:100%;padding:.6rem;border:1px solid #e6eef6;border-radius:6px}
+.contact-info h3{margin:.2rem 0}
+.muted{color:var(--muted)}
+.site-footer{border-top:1px solid #eef2f6;padding:1rem 0;margin-top:2rem}
+
+@media(max-width:800px){
+  .hero-inner{flex-direction:column;text-align:center}
+  .contact-grid{grid-template-columns:1fr}
+  .partners{columns:1}
+  .site-header .container{padding:1rem}
+}

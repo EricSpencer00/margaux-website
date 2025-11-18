@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Midwest Jesuit Mentorship Network</title>
+  <meta name="description" content="A nonprofit in Illinois supporting Jesuit universities with student mentorship, academic guidance, and program partnerships." />
+  <link rel="stylesheet" href="/docs/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#">Midwest Jesuit Mentorship Network</a>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <h1>Mentoring. Guidance. Opportunity.</h1>
+          <p class="lede">We partner with Jesuit universities to provide mentorship, academic advising, and leadership development to students across Illinois and the Midwest.</p>
+          <p>
+            <a class="btn-primary" href="#programs">Explore Programs</a>
+            <a class="btn-outline" href="#contact">Get Involved</a>
+          </p>
+        </div>
+        <div class="hero-graphic" aria-hidden="true">
+          <svg width="280" height="200" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="200" rx="12" fill="#f6f7fb"/>
+            <g transform="translate(24,32)" fill="#2b3a67">
+              <circle cx="40" cy="40" r="28" fill="#2b3a67" opacity="0.12"/>
+              <rect x="80" y="12" width="110" height="90" rx="10" fill="#2b3a67" opacity="0.08"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <h2>About Us</h2>
+      <p>Founded in Illinois, we strengthen Jesuit higher education by connecting experienced mentors with students in need of academic guidance, career preparation, and leadership coaching. We emphasize cura personalis — care for the whole person — through tailored mentorship programs.</p>
+    </section>
+
+    <section class="container" id="programs">
+      <h2>Programs</h2>
+      <div class="grid">
+        <article>
+          <h3>One-on-One Mentoring</h3>
+          <p>Personalized mentor matches focusing on academic planning, professional development, and life balance.</p>
+        </article>
+        <article>
+          <h3>Academic Guidance</h3>
+          <p>Workshops and advising sessions to help students navigate course selection, study strategies, and graduate school prep.</p>
+        </article>
+        <article>
+          <h3>Leadership &amp; Service</h3>
+          <p>Programs pairing students with community service opportunities and leadership training grounded in Jesuit values.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="partners">
+      <h2>Partner Institutions</h2>
+      <p>We work closely with Jesuit colleges and universities across Illinois and the surrounding states to deliver scalable mentorship programming and share best practices.</p>
+      <ul class="partners">
+        <li>Partner University A</li>
+        <li>Partner University B</li>
+        <li>Partner University C</li>
+      </ul>
+    </section>
+
+    <section class="container" id="contact">
+      <h2>Contact & Get Involved</h2>
+      <p>Interested in partnering, volunteering as a mentor, or learning more? Reach out — we'd love to talk.</p>
+      <div class="contact-grid">
+        <form class="contact-form" onsubmit="event.preventDefault(); handleForm(this);" aria-label="Contact form">
+          <label>
+            Your name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <div>
+            <button class="btn-primary" type="submit">Send Message</button>
+            <button class="btn-outline" type="button" onclick="location.href='mailto:info@mjmn.org'">Email Us</button>
+          </div>
+          <p id="form-status" class="muted" aria-live="polite"></p>
+        </form>
+
+        <div class="contact-info" aria-hidden="false">
+          <h3>Office</h3>
+          <p>Chicago, Illinois</p>
+          <h3>Phone</h3>
+          <p>+1 (555) 123-4567 (placeholder)</p>
+          <h3>Mailing list</h3>
+          <p><a href="#">Subscribe to updates</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Midwest Jesuit Mentorship Network — a nonprofit in Illinois.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleForm(form) {
+      const status = document.getElementById('form-status');
+      const data = new FormData(form);
+      // Lightweight UX-only fallback: open mail client with prefilled content
+      const subject = encodeURIComponent('Inquiry from ' + (data.get('name') || 'visitor'));
+      const body = encodeURIComponent('Name: ' + (data.get('name') || '') + '\nEmail: ' + (data.get('email') || '') + '\n\n' + (data.get('message') || ''));
+      window.location.href = `mailto:info@mjmn.org?subject=${subject}&body=${body}`;
+      status.textContent = 'Opening your email client. If nothing opens, email info@mjmn.org directly.';
+    }
+  </script>
+</body>
+</html>
